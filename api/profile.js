@@ -5,6 +5,18 @@ module.exports = async function handler(req, res) {
   try {
     const user = await requireUser(req);
     if (req.method === "GET") {
+      const referralCode = typeof req.query?.ref === "string" ? req.query.ref.trim().slice(0, 24) : "";
+      if (referralCode) {
+        const inviter = await sql`SELECT user_id FROM public.referral_codes WHERE code=${referralCode} LIMIT 1`;
+        if (inviter.length && inviter[0].user_id !== user.id) {
+          const referral = await sql`INSERT INTO public.referrals(inviter_id,invited_id) VALUES(${inviter[0].user_id},${user.id}) ON CONFLICT(invited_id) DO NOTHING RETURNING inviter_id`;
+          if (referral.length) {
+            await sql`UPDATE public.profiles SET xp=xp+50,updated_at=now() WHERE user_id=${referral[0].inviter_id}`;
+            await sql`UPDATE public.profiles SET xp=xp+25,updated_at=now() WHERE user_id=${user.id}`;
+            await sql`INSERT INTO public.player_notifications(user_id,type,title,body) VALUES(${referral[0].inviter_id},'referral','Referral reward','A player joined using your invite link. You earned 50 XP.')`;
+          }
+        }
+      }
       const fallback = (user.name || "Player").trim().slice(0, 32) || "Player";
       const rows = await sql`INSERT INTO public.profiles (user_id, display_name)
         VALUES (${user.id}, ${fallback})
