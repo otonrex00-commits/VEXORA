@@ -172,7 +172,7 @@ $("authForm").addEventListener("submit",async e=>{
 $("verifyEmailBtn").addEventListener("click",async()=>{
  const email=pendingEmail||$("authEmail").value.trim().toLowerCase(),otp=$("authOtp").value.trim();
  if(!email||!otp){message("Enter your email and verification code.");return;}
- try{const v=await auth.emailOtp.verifyEmail({email,otp});if(v.error)throw new Error(v.error.message||"Invalid code.");const s=await auth.signIn.email({email,password:$("authPassword").value});if(s.error)throw new Error(s.error.message||"Email verified. Please sign in.");await refreshAccount();if(window.vexoraAccount.user)window.closeAuth();}
+ try{const v=await auth.emailOtp.verifyEmail({email,otp});if(v.error)throw new Error(v.error.message||"Invalid code.");const current=await auth.getSession();if(!current.data?.user){const s=await auth.signIn.email({email,password:$("authPassword").value});if(s.error)throw new Error(s.error.message||"Email verified. Please sign in.");}await refreshAccount();if(window.vexoraAccount.user)window.closeAuth();}
  catch(err){message(err.message||"Could not verify email.");}
 });
 $("resendOtpBtn").addEventListener("click",async()=>{try{await auth.emailOtp.sendVerificationOtp({email:pendingEmail||$("authEmail").value.trim().toLowerCase(),type:"email-verification"});message("A new verification code has been sent.");}catch(e){message(e.message||"Could not resend the code.");}});
