@@ -13,6 +13,8 @@ module.exports = async function handler(req,res) {
     const user=await requireUser(req);
     const type=req.body && req.body.game_type;
     if(!Object.prototype.hasOwnProperty.call(banks,type)) return json(res,400,{error:"Unknown game mode."});
+    await sql`INSERT INTO public.profiles (user_id, display_name) VALUES (${user.id}, ${user.name}) ON CONFLICT (user_id) DO NOTHING`;
+    await sql`DELETE FROM public.game_rounds r WHERE r.expires_at < now() AND NOT EXISTS (SELECT 1 FROM public.game_sessions s WHERE s.round_id = r.id)`;
     const shuffled=[...banks[type]].sort(()=>Math.random()-.5);
     const rows=await sql`INSERT INTO public.game_rounds (user_id,game_type,questions)
       VALUES (${user.id},${type},${JSON.stringify(shuffled)}::jsonb) RETURNING id`;
