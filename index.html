@@ -99,7 +99,7 @@ window.nextQuestion=async function(){
   const token=await window.vexoraGetToken();
   const r=await fetch("/api/game-finish",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({round_id:window.vexoraAccount.roundId,answers:window.vexoraAccount.answers,duration_ms:Date.now()-window.vexoraAccount.startedAt})});
   const data=await r.json();if(!r.ok)throw new Error(data.error||"Could not save your result.");
-  score=data.correct;window.vexoraSetProfile(data.profile);
+  score=data.correct;window.vexoraSetProfile(data.profile);window.initSocial&&window.initSocial();
   document.getElementById("question").textContent="Round complete";
   document.getElementById("answers").innerHTML='<div class="stats"><div class="eyebrow">VERIFIED RESULT</div><div class="xp">'+data.correct+' / 5</div><p class="sub">You earned '+data.earned+' XP. Your result is saved to your VEXORA account.</p></div><button class="btn" onclick="shareScore()" style="width:100%">Share your score</button><button class="btn secondary" onclick="startGame(gameType)" style="width:100%;margin-top:8px">Play again</button>';
   document.getElementById("feedback").textContent="Server-verified score saved.";
