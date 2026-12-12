@@ -35,7 +35,18 @@ async function social(){
   if(ach)ach.innerHTML=d.achievements.map(x=>"<div class='challenge'><div><strong>"+(x.unlocked?"✓ ":"")+esc(x.title)+"</strong><p>"+esc(x.description)+"</p></div><span class='pill'>"+(x.unlocked?"UNLOCKED":"+"+Number(x.xp_reward)+" XP")+"</span></div>").join("");
  }catch(e){["friendRequests","friendList","challengeList","groupList","notificationList","achievementList"].forEach(id=>{if($(id))$(id).textContent=e.message;});}
 }
-window.initSocial=async()=>{await Promise.all([daily(),social()]);};
+async function billing(){
+ const panel=$("billingPanel"),items=$("billingItems");if(!panel||!items)return;
+ try{
+  const d=await api("/api/billing");
+  if(!d.enabled||!d.catalog.length){panel.style.display="none";return;}
+  panel.style.display="block";
+  const active=d.entitlements.map(x=>"<div class='challenge'><div><strong>"+esc(x.entitlement)+"</strong><p>Active until "+(x.ends_at?new Date(x.ends_at).toLocaleDateString():"ongoing")+"</p></div><span class='pill'>ACTIVE</span></div>").join("");
+  const products=d.catalog.map(x=>"<div class='challenge'><div><strong>"+esc(x.name)+"</strong><p>"+esc(x.description)+"</p></div><div><strong>"+new Intl.NumberFormat(undefined,{style:"currency",currency:x.currency,maximumFractionDigits:0}).format(Number(x.amount_minor)/100)+"</strong><button class='btn' data-action='billing-buy' data-sku='"+esc(x.sku)+"'>Purchase</button></div></div>").join("");
+  items.innerHTML=active+products;
+ }catch(e){panel.style.display="none";}
+}
+window.initSocial=async()=>{await Promise.all([daily(),social(),billing()]);};
 window.loadSocial=social;
 window.searchPlayers=async()=>{
  const term=$("playerSearch")?.value.trim()||"",out=$("playerResults");
@@ -66,6 +77,10 @@ document.addEventListener("click",async e=>{
  const action=b.dataset.action;
  try{
   if(action==="daily-play")window.startGame(b.dataset.game);
+  if(action==="billing-buy"){
+   const d=await api("/api/billing","POST",{action:"checkout",sku:b.dataset.sku});
+   location.href=d.authorization_url;
+  }
   if(action==="friend-add"){await api("/api/social","POST",{action:"friend_request",username:b.dataset.username});await social();}
   if(action==="friend-respond"){await api("/api/social","POST",{action:"friend_respond",id:b.dataset.id,accept:b.dataset.accept==="1"});await social();}
   if(action==="challenge-fill"){$("challengeUsername").value=b.dataset.username;document.querySelector("[data-view='challenges']").click();}
