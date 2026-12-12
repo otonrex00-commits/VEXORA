@@ -127,10 +127,11 @@ window.loadLeaderboard=async function(){
 };
 function escapeText(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 const baseShow=show;
-window.show=function(id){baseShow(id);if(id==="ranks")window.loadLeaderboard();};
+window.show=function(id){baseShow(id);if(id==="ranks")window.loadLeaderboard();if(id==="connect"||id==="challenges"||id==="achievements")window.loadSocial&&window.loadSocial();};
 
 render();window.loadLeaderboard();if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
 </script>
+<script src="/social.js" defer></script>
 <script type="module">
 import { createAuthClient } from "https://esm.sh/@neon/auth";
 const auth=createAuthClient("https://ep-dry-dew-bd9nn82h.neonauth.c-8.us-east-2.aws.neon.tech/vexora/auth");
@@ -148,7 +149,7 @@ async function refreshAccount(){
   const token=await window.vexoraGetToken();
   const r=await fetch("/api/profile",{headers:{Authorization:"Bearer "+token}});
   const d=await r.json();if(!r.ok)throw new Error(d.error||"Profile sync failed.");
-  window.vexoraSetProfile(d.profile);document.body.classList.add("vexora-authenticated");$("authOverlay").classList.remove("open");$("authTitle").textContent="Your VEXORA account";$("authHint").textContent="Your profile and XP are synced to your VEXORA account.";message("Account connected.");$("authSubmit").style.display="none";$("authSwitch").style.display="none";$("authName").style.display="none";$("authEmail").style.display="none";$("authPassword").style.display="none";$("authOtp").style.display="none";$("verifyEmailBtn").style.display="none";$("resendOtpBtn").style.display="none";
+  window.vexoraSetProfile(d.profile);document.body.classList.add("vexora-authenticated");$("authOverlay").classList.remove("open");$("authTitle").textContent="Your VEXORA account";$("authHint").textContent="Your profile and XP are synced to your VEXORA account.";message("Account connected.");window.initSocial&&window.initSocial();window.loadLeaderboard&&window.loadLeaderboard();$("authSubmit").style.display="none";$("authSwitch").style.display="none";$("authName").style.display="none";$("authEmail").style.display="none";$("authPassword").style.display="none";$("authOtp").style.display="none";$("verifyEmailBtn").style.display="none";$("resendOtpBtn").style.display="none";
  }catch(e){message(e.message||"Could not restore your session.");}
 }
 window.openAuth=()=>{if(!window.vexoraAccount.user){$("authOverlay").classList.add("open");return;}refreshAccount();};
