@@ -111,7 +111,23 @@ window.saveName=async function(){
  try{const token=await window.vexoraGetToken();const r=await fetch("/api/profile",{method:"PATCH",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({display_name,username})});const d=await r.json();if(!r.ok)throw new Error(d.error||"Could not save profile.");window.vexoraSetProfile(d.profile);}
  catch(e){document.getElementById("profileStatus").textContent=e.message;}
 };
-\nrender();if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
+
+
+window.loadLeaderboard=async function(){
+ try{
+  const r=await fetch("/api/leaderboard");const data=await r.json();if(!r.ok)throw new Error("Leaderboard unavailable");
+  const players=data.players||[];
+  const empty='<div class="empty">No ranked players yet. Complete a verified round and set a username to appear here.</div>';
+  const markup=players.length?players.map((p,i)=>'<div class="rank"><span class="avatar">'+(i+1)+'</span><span class="rankname">'+escapeText(p.display_name||p.username)+'<small>@'+escapeText(p.username)+'</small></span><strong class="score">'+Number(p.xp||0).toLocaleString()+' XP</strong></div>').join(""):empty;
+  document.getElementById("leaderboard").innerHTML=markup;
+  document.getElementById("rankPanel").innerHTML="<h3>Global rankings</h3>"+markup;
+ }catch(e){document.getElementById("rankPanel").innerHTML="<h3>Global rankings</h3><p class='empty'>Leaderboard is temporarily unavailable.</p>";}
+};
+function escapeText(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+const baseShow=show;
+window.show=function(id){baseShow(id);if(id==="ranks")window.loadLeaderboard();};
+
+render();window.loadLeaderboard();if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
 </script>
 <script type="module">
 import { createAuthClient } from "https://esm.sh/@neon/auth";
@@ -162,4 +178,5 @@ $("resendOtpBtn").addEventListener("click",async()=>{try{await auth.emailOtp.sen
 $("signOutBtn").addEventListener("click",async()=>{await auth.signOut();window.vexoraAccount.user=null;window.vexoraAccount.profile=null;mode="signin";$("authSubmit").style.display="block";$("authSwitch").style.display="block";$("authName").style.display="none";$("authEmail").style.display="block";$("authPassword").style.display="block";$("signOutBtn").style.display="none";$("authTitle").textContent="Signed out";$("authHint").textContent="Your online profile and XP remain saved.";message("You have signed out.");render();});
 await refreshAccount();
 </script>
-\n</body></html>
+
+</body></html>
