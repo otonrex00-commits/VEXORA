@@ -1,5 +1,5 @@
-const { requireUser, json } = require("./_lib/auth");
-const { sql } = require("./_lib/db");
+const { requireUser, json } = require("../lib/server/auth");
+const { sql } = require("../lib/server/db");
 const banks = {
 trivia:[["Which planet is known as the Red Planet?",["Venus","Mars","Jupiter","Mercury"],1],["How many sides does a hexagon have?",["Five","Six","Seven","Eight"],1],["What is the largest ocean on Earth?",["Atlantic","Indian","Pacific","Arctic"],2],["Which gas do plants absorb?",["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],2],["What is the chemical symbol for gold?",["Ag","Au","Go","Gd"],1]],
 math:[["What is 12 × 8?",["86","92","96","108"],2],["What is 144 ÷ 12?",["10","11","12","14"],2],["What is 15% of 200?",["15","20","30","35"],2],["Solve: 9² − 17",["54","62","64","72"],1],["What is 3/4 of 80?",["40","50","60","70"],2]],
