@@ -29,7 +29,6 @@ module.exports = async function handler(req,res) {
     )
     SELECT changed.* FROM changed`;
     if(!updated.length) return json(res,409,{error:"This round has already been submitted."});
-    await sql`DELETE FROM public.game_rounds WHERE id=${round.id}::uuid AND user_id=${user.id}`;
     return json(res,200,{correct,earned,profile:updated[0]});
   } catch(error) {
     return json(res,error.status||500,{error:error.status?error.message:"Could not save your result."});
