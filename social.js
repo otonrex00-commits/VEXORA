@@ -46,7 +46,16 @@ async function billing(){
   items.innerHTML=active+products;
  }catch(e){panel.style.display="none";}
 }
-window.initSocial=async()=>{await Promise.all([daily(),social(),billing()]);};
+async function sponsors(){
+ const panel=$("sponsorPanel"),list=$("sponsorList");if(!panel||!list)return;
+ try{
+  const d=await api("/api/sponsors");
+  if(!d.campaigns.length){panel.style.display="none";return;}
+  panel.style.display="block";
+  list.innerHTML=d.campaigns.map(x=>"<div class='challenge'><div><strong>"+esc(x.title)+"</strong><p>"+esc(x.sponsor_name)+" · "+esc(x.description)+"</p></div><div><span class='pill'>+"+Number(x.reward_xp)+" XP</span><button class='btn' data-action='sponsor-play' data-game='"+esc(x.game_type)+"'>Play</button>"+(x.destination_url?"<a href='"+esc(x.destination_url)+"' target='_blank' rel='noopener'>Learn more</a>":"")+"</div></div>").join("");
+ }catch(e){panel.style.display="none";}
+}
+window.initSocial=async()=>{await Promise.all([daily(),social(),billing(),sponsors()]);};
 window.loadSocial=social;
 window.searchPlayers=async()=>{
  const term=$("playerSearch")?.value.trim()||"",out=$("playerResults");
@@ -77,6 +86,7 @@ document.addEventListener("click",async e=>{
  const action=b.dataset.action;
  try{
   if(action==="daily-play")window.startGame(b.dataset.game);
+  if(action==="sponsor-play")window.startGame(b.dataset.game);
   if(action==="billing-buy"){
    const d=await api("/api/billing","POST",{action:"checkout",sku:b.dataset.sku});
    location.href=d.authorization_url;
