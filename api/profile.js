@@ -5,6 +5,10 @@ module.exports = async function handler(req, res) {
   try {
     const user = await requireUser(req);
     if (req.method === "GET") {
+      const fallback = (user.name || "Player").trim().slice(0, 32) || "Player";
+      await sql`INSERT INTO public.profiles (user_id, display_name)
+        VALUES (${user.id}, ${fallback})
+        ON CONFLICT (user_id) DO UPDATE SET updated_at = public.profiles.updated_at`;
       const referralCode = typeof req.query?.ref === "string" ? req.query.ref.trim().slice(0, 24) : "";
       if (referralCode) {
         const inviter = await sql`SELECT user_id FROM public.referral_codes WHERE code=${referralCode} LIMIT 1`;
@@ -17,11 +21,7 @@ module.exports = async function handler(req, res) {
           }
         }
       }
-      const fallback = (user.name || "Player").trim().slice(0, 32) || "Player";
-      const rows = await sql`INSERT INTO public.profiles (user_id, display_name)
-        VALUES (${user.id}, ${fallback})
-        ON CONFLICT (user_id) DO UPDATE SET updated_at = public.profiles.updated_at
-        RETURNING user_id, username, display_name, avatar_url, xp, rounds_played, best_score, streak, created_at`;
+      const rows = await sql`SELECT user_id, username, display_name, avatar_url, xp, rounds_played, best_score, streak, current_streak, created_at FROM public.profiles WHERE user_id=${user.id}`;
       return json(res, 200, { profile: rows[0] });
     }
     const body = req.body || {};
