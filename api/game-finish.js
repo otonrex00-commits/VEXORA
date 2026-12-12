@@ -1,5 +1,5 @@
-const { requireUser, json } = require("./_lib/auth");
-const { sql } = require("./_lib/db");
+const { requireUser, json } = require("../lib/server/auth");
+const { sql } = require("../lib/server/db");
 module.exports = async function handler(req,res) {
   if(req.method!=="POST") return json(res,405,{error:"Method not allowed."});
   try {
