@@ -56,6 +56,15 @@ module.exports = async function handler(req,res) {
       const completed=await sql`INSERT INTO public.daily_challenge_completions(user_id,daily_challenge_id,game_session_id) VALUES(${user.id},${daily[0].id},${session[0].id}) ON CONFLICT DO NOTHING RETURNING user_id`;
       if(completed.length){bonusXp+=Number(daily[0].xp_reward);await sql`UPDATE public.profiles SET xp=xp+${Number(daily[0].xp_reward)},updated_at=now() WHERE user_id=${user.id}`;}
     }
+    const sponsorCampaigns=await sql`SELECT id,reward_xp FROM public.sponsor_campaigns WHERE status='active' AND starts_at<=now() AND ends_at>now() AND game_type=${round.game_type}`;
+    const sponsorRewards=[];
+    for(const campaign of sponsorCampaigns){
+      const claimed=await sql`INSERT INTO public.sponsor_campaign_completions(user_id,campaign_id,game_session_id) VALUES(${user.id},${campaign.id},${session[0].id}) ON CONFLICT DO NOTHING RETURNING campaign_id`;
+      if(claimed.length&&Number(campaign.reward_xp)>0){
+        const reward=Number(campaign.reward_xp);bonusXp+=reward;sponsorRewards.push({campaign_id:campaign.id,xp:reward});
+        await sql`UPDATE public.profiles SET xp=xp+${reward},updated_at=now() WHERE user_id=${user.id}`;
+      }
+    }
     const newlyUnlocked=await sql`WITH p AS (SELECT xp,rounds_played FROM public.profiles WHERE user_id=${user.id}), earned AS (
       INSERT INTO public.user_achievements(user_id,achievement_id)
       SELECT ${user.id},a.id FROM public.achievements a CROSS JOIN p
@@ -69,7 +78,7 @@ module.exports = async function handler(req,res) {
     const achievementXp=newlyUnlocked.reduce((sum,a)=>sum+Number(a.xp_reward),0);
     if(achievementXp){bonusXp+=achievementXp;await sql`UPDATE public.profiles SET xp=xp+${achievementXp},updated_at=now() WHERE user_id=${user.id}`;}
     const finalProfile=await sql`SELECT xp,rounds_played,best_score,streak,username,display_name,current_streak FROM public.profiles WHERE user_id=${user.id}`;
-    return json(res,200,{correct,earned:earned+bonusXp,base_earned:earned,bonus_xp:bonusXp,achievements:newlyUnlocked,challenge:challengeUpdate,profile:finalProfile[0]});
+    return json(res,200,{correct,earned:earned+bonusXp,base_earned:earned,bonus_xp:bonusXp,achievements:newlyUnlocked,challenge:challengeUpdate,sponsor_rewards:sponsorRewards,profile:finalProfile[0]});
   } catch(error) {
     return json(res,error.status||500,{error:error.status?error.message:"Could not save your result."});
   }
