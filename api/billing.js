@@ -10,7 +10,7 @@ module.exports=async function handler(req,res){
     sql`SELECT sku,name,description,item_type,amount_minor,currency,billing_interval,duration_days FROM public.billing_catalog WHERE active=true ORDER BY amount_minor`,
     sql`SELECT entitlement,starts_at,ends_at FROM public.user_entitlements WHERE user_id=${user.id} AND (ends_at IS NULL OR ends_at>now()) ORDER BY ends_at DESC`
    ]);
-   return json(res,200,{catalog,entitlements});
+   return json(res,200,{enabled:!!process.env.PAYSTACK_SECRET_KEY,catalog,entitlements});
   }
   if(req.method!=="POST")return json(res,405,{error:"Method not allowed."});
   const body=req.body||{};
