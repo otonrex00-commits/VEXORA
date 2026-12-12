@@ -1,6 +1,5 @@
 -- VEXORA social, progression and commerce extension.
 -- Applied to the dedicated VEXORA Neon database.
-ALTER TABLE public.game_rounds ADD COLUMN IF NOT EXISTS challenge_id uuid REFERENCES public.player_challenges(id) ON DELETE SET NULL;
 ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS referral_code text UNIQUE;
 ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS last_active_date date;
 ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS current_streak integer NOT NULL DEFAULT 0 CHECK(current_streak>=0);
@@ -41,6 +40,7 @@ CREATE TABLE IF NOT EXISTS public.player_challenges (
 );
 CREATE INDEX IF NOT EXISTS player_challenges_opponent_status_idx ON public.player_challenges(opponent_id,status);
 CREATE INDEX IF NOT EXISTS player_challenges_challenger_status_idx ON public.player_challenges(challenger_id,status);
+ALTER TABLE public.game_rounds ADD COLUMN IF NOT EXISTS challenge_id uuid REFERENCES public.player_challenges(id) ON DELETE SET NULL;
 CREATE TABLE IF NOT EXISTS public.daily_challenges (
  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),challenge_date date NOT NULL UNIQUE,
  game_type text NOT NULL CHECK(game_type IN ('trivia','math','words','truefalse','emoji')),
