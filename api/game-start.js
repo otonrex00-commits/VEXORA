@@ -15,9 +15,10 @@ module.exports = async function handler(req,res) {
     const challengeId=req.body && req.body.challenge_id ? String(req.body.challenge_id) : null;
     if(!Object.prototype.hasOwnProperty.call(banks,type)) return json(res,400,{error:"Unknown game mode."});
     if(challengeId){
-      const challenge=await sql`SELECT id,game_type FROM public.player_challenges WHERE id=${challengeId}::uuid AND status='accepted' AND expires_at>now() AND (challenger_id=${user.id} OR opponent_id=${user.id}) LIMIT 1`;
+      const challenge=await sql`SELECT id,game_type,challenger_id,opponent_id,challenger_score,opponent_score FROM public.player_challenges WHERE id=${challengeId}::uuid AND status='accepted' AND expires_at>now() AND (challenger_id=${user.id} OR opponent_id=${user.id}) LIMIT 1`;
       if(!challenge.length) return json(res,403,{error:"This challenge is not available to your account."});
       if(challenge[0].game_type!==type) return json(res,400,{error:"This challenge uses a different game mode."});
+      if((challenge[0].challenger_id===user.id&&challenge[0].challenger_score!==null)||(challenge[0].opponent_id===user.id&&challenge[0].opponent_score!==null))return json(res,409,{error:"You have already submitted this challenge."});
     }
     await sql`INSERT INTO public.profiles (user_id, display_name) VALUES (${user.id}, ${user.name}) ON CONFLICT (user_id) DO NOTHING`;
     await sql`DELETE FROM public.game_rounds r WHERE r.expires_at < now() AND NOT EXISTS (SELECT 1 FROM public.game_sessions s WHERE s.round_id = r.id)`;
