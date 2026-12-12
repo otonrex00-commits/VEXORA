@@ -2,6 +2,8 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090b12"><meta name="description" content="VEXORA — Challenge. Compete. Conquer. Play quick games, challenge friends and climb the global leaderboard."><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg" type="image/svg+xml"><title>VEXORA — Challenge. Compete. Conquer.</title>
 <style>
 :root{color-scheme:dark;--bg:#090b12;--panel:#121827;--panel2:#192235;--line:#29344a;--muted:#9aa5bb;--text:#f5f7ff;--purple:#8b72ff;--cyan:#56dfd0;--gold:#f2c879;--radius:20px}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#30265a 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}.wrap{max-width:1120px;margin:auto;padding:0 22px 110px}.top{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;position:sticky;top:0;background:#090b12eF;backdrop-filter:blur(16px);z-index:5}.brand{font-weight:950;letter-spacing:.14em;font-size:19px;display:flex;align-items:center;gap:10px}.mark{width:35px;height:35px;border-radius:11px;background:linear-gradient(135deg,#9887ff,#5140d5);display:grid;place-items:center;box-shadow:0 5px 20px #7464ff55}.mark svg{width:22px}.tag{font-size:9px;color:var(--muted);letter-spacing:.2em}.user{border:1px solid #514b86;background:#211d3d;color:#d8d1ff;border-radius:30px;padding:8px 13px;font-weight:750}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;padding:40px 0 26px;align-items:center}.eyebrow{font-size:11px;letter-spacing:.18em;color:var(--cyan);font-weight:800}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.02;letter-spacing:-.05em;margin:12px 0}.hero h1 span{background:linear-gradient(90deg,#a99aff,#63e3d5);background-clip:text;color:transparent}.sub{color:var(--muted);max-width:520px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.btn{border:0;border-radius:13px;padding:12px 17px;background:linear-gradient(135deg,#907cff,#624ce1);color:white;font-weight:800;cursor:pointer;min-height:44px}.btn.secondary{background:#202a3d;border:1px solid var(--line)}button:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}.stats{background:linear-gradient(145deg,#171d31,#101522);border:1px solid var(--line);border-radius:var(--radius);padding:20px}.statshead{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.xp{font-size:34px;font-weight:900;margin:8px 0 0}.bar{height:8px;background:#29334a;border-radius:9px;overflow:hidden;margin:12px 0}.bar i{display:block;height:100%;width:18%;background:linear-gradient(90deg,var(--purple),var(--cyan));border-radius:9px}.statrow{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.sectionhead{display:flex;justify-content:space-between;align-items:end;margin:22px 0 14px}.sectionhead h2{margin:0;font-size:21px}.sectionhead p{margin:3px 0 0;color:var(--muted);font-size:12px}.games{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.game{background:linear-gradient(150deg,#171f31,#111725);border:1px solid var(--line);border-radius:18px;padding:17px;cursor:pointer;transition:.18s}.game:hover{transform:translateY(-3px);border-color:#7667d9}.gameicon{width:43px;height:43px;border-radius:13px;background:#282447;display:grid;place-items:center;font-size:21px}.game h3{margin:12px 0 3px;font-size:16px}.game p{margin:0;color:var(--muted);font-size:12px}.game .play{display:block;margin-top:13px;color:#b7acff;font-size:12px;font-weight:800}.lower{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}.panel h3{margin:0 0 12px}.rank{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #ffffff0d}.rank:first-of-type{border-top:0}.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#282447;font-weight:800}.rankname{flex:1;font-weight:700}.rank small{display:block;color:var(--muted);font-weight:400}.score{font-weight:850;color:var(--gold)}.challenge{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #ffffff0d}.challenge:first-of-type{border:0}.challenge p{margin:0;color:var(--muted);font-size:12px}.challenge strong{display:block}.bottom{position:fixed;z-index:6;bottom:0;left:0;right:0;background:#0c101bf2;border-top:1px solid var(--line);backdrop-filter:blur(18px);display:flex;justify-content:center;padding:9px max(12px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom))}.nav{width:min(600px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.nav button{background:none;border:0;color:var(--muted);padding:7px 4px;border-radius:12px;font-size:11px;font-weight:700;cursor:pointer;min-height:44px}.nav button.active{background:#282447;color:#d6ceff}.nav b{display:block;font-size:17px}.view{display:none}.view.active{display:block}.gamebox{max-width:680px;margin:30px auto;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px}.gamebar{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.question{font-size:24px;font-weight:850;margin:28px 0 20px;line-height:1.2}.answers{display:grid;gap:10px}.answer{background:#1b263a;color:var(--text);border:1px solid #34435e;border-radius:13px;padding:14px;text-align:left;min-height:50px;font-weight:700;cursor:pointer}.answer.correct{border-color:#56dfd0;background:#123a3b}.answer.wrong{border-color:#e27d91;background:#3a202e}.feedback{min-height:25px;color:var(--cyan);margin:12px 0}.field{width:100%;background:#0d1320;border:1px solid var(--line);border-radius:12px;color:white;padding:13px;margin:8px 0}.empty{color:var(--muted);font-size:13px;padding:16px 0}.pill{font-size:10px;color:var(--cyan);border:1px solid #285b60;border-radius:20px;padding:4px 8px}@media(max-width:700px){.hero{grid-template-columns:1fr;padding-top:28px}.games{grid-template-columns:repeat(2,1fr)}.lower{grid-template-columns:1fr}.wrap{padding-left:16px;padding-right:16px}.top{height:64px}}@media(max-width:390px){.games{grid-template-columns:1fr 1fr;gap:9px}.game{padding:13px}.game h3{font-size:14px}}
+
+.authveil{position:fixed;inset:0;z-index:20;background:#050711d9;backdrop-filter:blur(12px);display:none;place-items:center;padding:18px}.authveil.open{display:grid}.authcard{width:min(440px,100%);background:#121827;border:1px solid #35415a;border-radius:22px;padding:22px;box-shadow:0 24px 80px #0009}.authcard h2{margin:0 0 6px;font-size:24px}.authhint{color:#9aa5bb;font-size:13px;margin:0 0 14px}.authactions{display:flex;gap:9px;margin-top:12px}.authactions>*{flex:1}.authmsg{min-height:22px;color:#56dfd0;font-size:12px;margin-top:10px}.authclose{float:right;background:none;border:0;color:#9aa5bb;font-size:22px;cursor:pointer;min-width:44px;min-height:44px}
 </style></head><body><div class="wrap">
 <header class="top"><div><div class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M5 18 12 4l7 14M8 13h8" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>VEXORA</div><div class="tag">CHALLENGE. COMPETE. CONQUER.</div></div><button class="user" id="userBtn">Guest · Lv 1</button></header>
 <main>
@@ -17,7 +19,7 @@
 </section>
 <section class="view" id="challenges"><div class="sectionhead"><div><h2>Challenges</h2><p>Score sharing works now. Direct player-to-player challenges require registered accounts and are not active yet.</p></div></div><div class="panel"><h3>Start a friendly challenge</h3><p class="sub">Choose a game, play a round, then share your result with a friend.</p><button class="btn" onclick="startGame('trivia')">Create challenge</button><div id="challengeHistory" class="empty">Your completed rounds will appear here.</div></div></section>
 <section class="view" id="ranks"><div class="sectionhead"><div><h2>Leaderboard</h2><p>Verified global rankings will appear here after account and score services are live.</p></div></div><div class="panel" id="rankPanel"></div><p class="empty">Sample players are illustrative. Verified global rankings require connected accounts and a server database.</p></section>
-<section class="view" id="profile"><div class="sectionhead"><div><h2>Your profile</h2><p>Guest progress on this device only. It is not a registered account.</p></div></div><div class="panel"><div class="avatar" style="width:58px;height:58px;font-size:22px" id="profileAvatar">G</div><input class="field" id="displayName" maxlength="24" placeholder="Choose a display name"><button class="btn" onclick="saveName()">Save profile</button><div class="rank"><span class="rankname">Total XP</span><strong class="score" id="profileXP">0</strong></div><div class="rank"><span class="rankname">Rounds played</span><strong id="rounds">0</strong></div><div class="rank"><span class="rankname">Best round score</span><strong id="best">0 / 5</strong></div></div></section>
+<section class="view" id="profile"><div class="sectionhead"><div><h2>Your profile</h2><p>Guest progress on this device only. It is not a registered account.</p></div></div><div class="panel"><div class="avatar" style="width:58px;height:58px;font-size:22px" id="profileAvatar">G</div><input class="field" id="displayName" maxlength="32" placeholder="Display name"><input class="field" id="username" maxlength="20" placeholder="Username (3–20 letters, numbers or _)"><button class="btn" onclick="saveName()">Save profile</button><p class="empty" id="profileStatus">Sign in to sync your profile and XP across devices.</p><div class="rank"><span class="rankname">Total XP</span><strong class="score" id="profileXP">0</strong></div><div class="rank"><span class="rankname">Rounds played</span><strong id="rounds">0</strong></div><div class="rank"><span class="rankname">Best round score</span><strong id="best">0 / 5</strong></div></div></section>
 <section class="view" id="play"><div class="gamebox"><div class="gamebar"><span id="gameTitle">QUICK TRIVIA</span><span id="progress">1 / 5</span></div><div class="bar"><i id="roundbar" style="width:20%"></i></div><div class="question" id="question">Loading question…</div><div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div><button class="btn" id="next" style="display:none;width:100%" onclick="nextQuestion()">Next question</button><button class="btn secondary" onclick="show('home')" style="width:100%;margin-top:10px">Exit round</button></div></section>
 </main></div>
 <nav class="bottom"><div class="nav"><button class="active" data-view="home" onclick="show('home')"><b>⌂</b>Home</button><button data-view="challenges" onclick="show('challenges')"><b>⚔</b>Challenges</button><button data-view="ranks" onclick="show('ranks')"><b>♜</b>Ranks</button><button data-view="profile" onclick="show('profile')"><b>◉</b>Profile</button></div></nav>
@@ -39,5 +41,108 @@ function choose(i){if(locked)return;locked=true;let correct=round[q][2],buttons=
 function nextQuestion(){q++;if(q<5){draw();return}let earned=score*10+(score===5?25:0);state.xp+=earned;state.rounds++;state.best=Math.max(state.best,score);persist();document.getElementById("question").textContent="Round complete";document.getElementById("answers").innerHTML='<div class="stats"><div class="eyebrow">YOUR RESULT</div><div class="xp">'+score+' / 5</div><p class="sub">You earned '+earned+' XP. Keep playing to climb the ranks.</p></div><button class="btn" onclick="shareScore()" style="width:100%">Share your score</button><button class="btn secondary" onclick="startGame(gameType)" style="width:100%;margin-top:8px">Play again</button>';document.getElementById("feedback").textContent="Progress saved on this device.";document.getElementById("next").style.display="none";document.getElementById("progress").textContent="COMPLETE"}
 function shareScore(){let text="I scored "+score+"/5 in VEXORA! Challenge. Compete. Conquer. "+location.origin;if(navigator.share)navigator.share({title:"My VEXORA score",text});else if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>alert("Challenge text copied."));else alert(text)}
 function saveName(){let name=document.getElementById("displayName").value.trim().slice(0,24);if(name)state.name=name;persist();show("profile")}
-render();if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
-</script></body></html>
+
+window.vexoraAccount={user:null,profile:null,roundId:null,answers:[],startedAt:0,auth:null,token:null};
+const guestStartGame=startGame,guestChoose=choose,guestNextQuestion=nextQuestion;
+window.vexoraSetProfile=function(p){
+ window.vexoraAccount.profile=p;
+ state.xp=Number(p.xp)||0;state.rounds=Number(p.rounds_played)||0;state.best=Number(p.best_score)||0;state.streak=Number(p.streak)||0;
+ state.name=p.display_name||"Player";persist();
+ const u=document.getElementById("username");if(u)u.value=p.username||"";
+ const d=document.getElementById("displayName");if(d)d.value=p.display_name||"";
+ document.getElementById("profileStatus").textContent="Account synced. Your XP and results are stored online.";
+ document.getElementById("userBtn").textContent=(p.display_name||"Player")+" · Lv "+(Math.floor(state.xp/100)+1);
+};
+window.vexoraStartServerGame=async function(type){
+ try{
+  const token=await window.vexoraGetToken();
+  const r=await fetch("/api/game-start",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({game_type:type})});
+  const data=await r.json();if(!r.ok)throw new Error(data.error||"Could not start the game.");
+  gameType=type;round=data.questions.map(x=>[x.question,x.options,-1]);q=0;score=0;locked=false;
+  window.vexoraAccount.roundId=data.round_id;window.vexoraAccount.answers=[];window.vexoraAccount.startedAt=Date.now();
+  document.getElementById("gameTitle").textContent=({trivia:"QUICK TRIVIA",math:"MATH SPRINT",words:"WORD SCRAMBLE",truefalse:"TRUE OR FALSE",emoji:"EMOJI DECODE"})[type];
+  show("play");draw();
+ }catch(e){alert(e.message||"Unable to start this round. Please try again.");}
+};
+window.startGame=async function(type){if(!window.vexoraAccount.user)return guestStartGame(type);return window.vexoraStartServerGame(type);};
+window.choose=function(i){
+ if(!window.vexoraAccount.user)return guestChoose(i);
+ if(locked)return;locked=true;window.vexoraAccount.answers[q]=i;
+ document.querySelectorAll(".answer").forEach((b,n)=>{b.disabled=true;if(n===i)b.classList.add("correct")});
+ document.getElementById("feedback").textContent="Answer recorded. Continue to the next question.";
+ const next=document.getElementById("next");next.textContent=q===4?"Finish round":"Next question";next.style.display="block";
+};
+window.nextQuestion=async function(){
+ if(!window.vexoraAccount.user)return guestNextQuestion();
+ q++;if(q<5){draw();return;}
+ const next=document.getElementById("next");next.disabled=true;next.textContent="Saving result…";
+ try{
+  const token=await window.vexoraGetToken();
+  const r=await fetch("/api/game-finish",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({round_id:window.vexoraAccount.roundId,answers:window.vexoraAccount.answers,duration_ms:Date.now()-window.vexoraAccount.startedAt})});
+  const data=await r.json();if(!r.ok)throw new Error(data.error||"Could not save your result.");
+  score=data.correct;window.vexoraSetProfile(data.profile);
+  document.getElementById("question").textContent="Round complete";
+  document.getElementById("answers").innerHTML='<div class="stats"><div class="eyebrow">VERIFIED RESULT</div><div class="xp">'+data.correct+' / 5</div><p class="sub">You earned '+data.earned+' XP. Your result is saved to your VEXORA account.</p></div><button class="btn" onclick="shareScore()" style="width:100%">Share your score</button><button class="btn secondary" onclick="startGame(gameType)" style="width:100%;margin-top:8px">Play again</button>';
+  document.getElementById("feedback").textContent="Server-verified score saved.";
+  next.style.display="none";document.getElementById("progress").textContent="COMPLETE";
+ }catch(e){next.disabled=false;next.textContent="Retry saving";alert(e.message||"Your score could not be saved. Keep this screen open and retry.");q=4;}
+};
+window.saveName=async function(){
+ if(!window.vexoraAccount.user){const name=document.getElementById("displayName").value.trim().slice(0,24);if(name)state.name=name;persist();return;}
+ const display_name=document.getElementById("displayName").value.trim();
+ const username=document.getElementById("username").value.trim().toLowerCase();
+ try{const token=await window.vexoraGetToken();const r=await fetch("/api/profile",{method:"PATCH",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({display_name,username})});const d=await r.json();if(!r.ok)throw new Error(d.error||"Could not save profile.");window.vexoraSetProfile(d.profile);}
+ catch(e){document.getElementById("profileStatus").textContent=e.message;}
+};
+\nrender();if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
+</script>
+<script type="module">
+import { createAuthClient } from "https://esm.sh/@neon/auth";
+const auth=createAuthClient("https://ep-dry-dew-bd9nn82h.neonauth.c-8.us-east-2.aws.neon.tech/vexora/auth");
+window.vexoraAccount.auth=auth;
+window.vexoraGetToken=async()=>{const r=await auth.token();if(r.error||!r.data?.token)throw new Error("Your session expired. Please sign in again.");return r.data.token;};
+let mode="signup",pendingEmail="";
+const $=id=>document.getElementById(id);
+function message(t){$("authMessage").textContent=t;}
+function showOtp(){ $("authOtp").style.display="block";$("verifyEmailBtn").style.display="block";$("resendOtpBtn").style.display="block";message("Enter the verification code sent to your email.");}
+async function refreshAccount(){
+ try{
+  const s=await auth.getSession();const user=s.data?.user;
+  if(!user){window.vexoraAccount.user=null;window.vexoraAccount.profile=null;$("signOutBtn").style.display="none";return;}
+  window.vexoraAccount.user=user;$("signOutBtn").style.display="block";
+  const token=await window.vexoraGetToken();
+  const r=await fetch("/api/profile",{headers:{Authorization:"Bearer "+token}});
+  const d=await r.json();if(!r.ok)throw new Error(d.error||"Profile sync failed.");
+  window.vexoraSetProfile(d.profile);$("authTitle").textContent="You're signed in";$("authHint").textContent="Your profile and XP are synced to your VEXORA account.";message("Account connected.");$("authSubmit").style.display="none";$("authSwitch").style.display="none";$("authName").style.display="none";$("authEmail").style.display="none";$("authPassword").style.display="none";$("authOtp").style.display="none";$("verifyEmailBtn").style.display="none";$("resendOtpBtn").style.display="none";
+ }catch(e){message(e.message||"Could not restore your session.");}
+}
+window.openAuth=()=>{$("authOverlay").classList.add("open");refreshAccount();};
+window.closeAuth=()=>{$("authOverlay").classList.remove("open");};
+$("userBtn").addEventListener("click",window.openAuth);
+$("authSwitch").addEventListener("click",()=>{mode=mode==="signup"?"signin":"signup";$("authName").style.display=mode==="signup"?"block":"none";$("authTitle").textContent=mode==="signup"?"Create your account":"Welcome back";$("authHint").textContent=mode==="signup"?"Save your profile and XP across devices.":"Sign in to continue your progress."; $("authSubmit").textContent=mode==="signup"?"Create account":"Sign in";$("authSwitch").textContent=mode==="signup"?"I have an account":"Create account";$("authPassword").autocomplete=mode==="signup"?"new-password":"current-password";message("");});
+$("authForm").addEventListener("submit",async e=>{
+ e.preventDefault();const email=$("authEmail").value.trim().toLowerCase(),password=$("authPassword").value,name=$("authName").value.trim()||"Player";pendingEmail=email;$("authSubmit").disabled=true;message("Please wait…");
+ try{
+  if(mode==="signup"){
+   const r=await auth.signUp.email({email,password,name});
+   if(r.error&&r.error.status!==403)throw new Error(r.error.message||"Could not create account.");
+   await auth.emailOtp.sendVerificationOtp({email,type:"email-verification"});showOtp();
+  }else{
+   const r=await auth.signIn.email({email,password});
+   if(r.error){if(r.error.status===403){await auth.emailOtp.sendVerificationOtp({email,type:"email-verification"});showOtp();}else throw new Error(r.error.message||"Sign in failed.");}
+   else{await refreshAccount();if(window.vexoraAccount.user)window.closeAuth();}
+  }
+ }catch(err){message(err.message||"Authentication failed.");}
+ finally{$("authSubmit").disabled=false;}
+});
+$("verifyEmailBtn").addEventListener("click",async()=>{
+ const email=pendingEmail||$("authEmail").value.trim().toLowerCase(),otp=$("authOtp").value.trim();
+ if(!email||!otp){message("Enter your email and verification code.");return;}
+ try{const v=await auth.emailOtp.verifyEmail({email,otp});if(v.error)throw new Error(v.error.message||"Invalid code.");const s=await auth.signIn.email({email,password:$("authPassword").value});if(s.error)throw new Error(s.error.message||"Email verified. Please sign in.");await refreshAccount();if(window.vexoraAccount.user)window.closeAuth();}
+ catch(err){message(err.message||"Could not verify email.");}
+});
+$("resendOtpBtn").addEventListener("click",async()=>{try{await auth.emailOtp.sendVerificationOtp({email:pendingEmail||$("authEmail").value.trim().toLowerCase(),type:"email-verification"});message("A new verification code has been sent.");}catch(e){message(e.message||"Could not resend the code.");}});
+$("signOutBtn").addEventListener("click",async()=>{await auth.signOut();window.vexoraAccount.user=null;window.vexoraAccount.profile=null;mode="signin";$("authSubmit").style.display="block";$("authSwitch").style.display="block";$("authName").style.display="none";$("authEmail").style.display="block";$("authPassword").style.display="block";$("signOutBtn").style.display="none";$("authTitle").textContent="Signed out";$("authHint").textContent="Your online profile and XP remain saved.";message("You have signed out.");render();});
+await refreshAccount();
+</script>
+\n</body></html>
