@@ -14,7 +14,7 @@ module.exports = async function handler(req,res) {
         sql`SELECT c.id,c.game_type,c.status,c.challenger_score,c.opponent_score,c.expires_at,p.username AS other_username,p.display_name AS other_name,CASE WHEN c.challenger_id=${user.id} THEN 'sent' ELSE 'received' END AS direction FROM public.player_challenges c JOIN public.profiles p ON p.user_id=CASE WHEN c.challenger_id=${user.id} THEN c.opponent_id ELSE c.challenger_id END WHERE (c.challenger_id=${user.id} OR c.opponent_id=${user.id}) AND c.status IN ('pending','accepted','completed') ORDER BY c.created_at DESC LIMIT 50`,
         sql`SELECT g.id,g.name,g.description,g.invite_code,m.role,(SELECT count(*) FROM public.group_members mm WHERE mm.group_id=g.id) AS member_count FROM public.group_members m JOIN public.player_groups g ON g.id=m.group_id WHERE m.user_id=${user.id} ORDER BY g.created_at DESC LIMIT 50`,
         sql`SELECT id,type,title,body,payload,created_at FROM public.player_notifications WHERE user_id=${user.id} ORDER BY created_at DESC LIMIT 40`,
-        sql`SELECT a.id,a.title,a.description,a.xp_reward,ua.unlocked_at FROM public.user_achievements ua JOIN public.achievements a ON a.id=ua.achievement_id WHERE ua.user_id=${user.id} ORDER BY ua.unlocked_at DESC`
+        sql`SELECT a.id,a.title,a.description,a.xp_reward,ua.unlocked_at,(ua.user_id IS NOT NULL) AS unlocked FROM public.achievements a LEFT JOIN public.user_achievements ua ON ua.achievement_id=a.id AND ua.user_id=${user.id} ORDER BY unlocked DESC,a.xp_reward,a.title`
       ]);
       return json(res,200,{profile:profile[0]||null,friends,incoming,outgoing,challenges,groups,notifications,achievements});
     }
