@@ -1,0 +1,24 @@
+const { requireUser, json } = require("./_lib/auth");
+const { sql } = require("./_lib/db");
+const banks = {
+trivia:[["Which planet is known as the Red Planet?",["Venus","Mars","Jupiter","Mercury"],1],["How many sides does a hexagon have?",["Five","Six","Seven","Eight"],1],["What is the largest ocean on Earth?",["Atlantic","Indian","Pacific","Arctic"],2],["Which gas do plants absorb?",["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],2],["What is the chemical symbol for gold?",["Ag","Au","Go","Gd"],1]],
+math:[["What is 12 × 8?",["86","92","96","108"],2],["What is 144 ÷ 12?",["10","11","12","14"],2],["What is 15% of 200?",["15","20","30","35"],2],["Solve: 9² − 17",["54","62","64","72"],1],["What is 3/4 of 80?",["40","50","60","70"],2]],
+words:[["Unscramble: PLEAP",["PEAR","APPLE","PAPER","PLACE"],1],["Unscramble: NIAＲT",["TRAIN","TRAIL","TITAN","GIANT"],0],["Unscramble: OHCOSL",["CHOOSE","SCHOOL","CLOSED","COLOUR"],1],["Unscramble: NIPTA",["PAINT","PLANT","POINT","PRINT"],0],["Unscramble: RABIN",["BRAIN","BRING","BROWN","GRAIN"],0]],
+truefalse:[["The Earth orbits the Sun.",["True","False"],0],["A triangle has four sides.",["True","False"],1],["Water boils at 100°C at sea level.",["True","False"],0],["Lightning is hotter than the surface of the Sun.",["True","False"],0],["Sound travels faster than light.",["True","False"],1]],
+emoji:[["🌧️ + 🌈 = ?",["Storm","Rainbow","Waterfall","Sunset"],1],["🐝 + 🍯 = ?",["Milk","Honey","Sugar","Bread"],1],["🌍 + 🏃 = ?",["World tour","Space race","Marathon","Travel bug"],0],["📚 + 🐛 = ?",["Bookworm","Library","Homework","Story"],0],["🌞 + 🌻 = ?",["Sunflower","Sunrise","Summer","Garden"],0]]
+};
+module.exports = async function handler(req,res) {
+  if(req.method!=="POST") return json(res,405,{error:"Method not allowed."});
+  try {
+    const user=await requireUser(req);
+    const type=req.body && req.body.game_type;
+    if(!Object.prototype.hasOwnProperty.call(banks,type)) return json(res,400,{error:"Unknown game mode."});
+    const shuffled=[...banks[type]].sort(()=>Math.random()-.5);
+    const rows=await sql`INSERT INTO public.game_rounds (user_id,game_type,questions)
+      VALUES (${user.id},${type},${JSON.stringify(shuffled)}::jsonb) RETURNING id`;
+    const questions=shuffled.map(([question,options])=>({question,options}));
+    return json(res,201,{round_id:rows[0].id,questions});
+  } catch(error) {
+    return json(res,error.status||500,{error:error.status?error.message:"Could not start this round."});
+  }
+};
