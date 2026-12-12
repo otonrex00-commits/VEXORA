@@ -107,7 +107,7 @@ window.nextQuestion=async function(){
  }catch(e){next.disabled=false;next.textContent="Retry saving";alert(e.message||"Your score could not be saved. Keep this screen open and retry.");q=4;}
 };
 window.saveName=async function(){
- if(!window.vexoraAccount.user){const name=document.getElementById("displayName").value.trim().slice(0,24);if(name)state.name=name;persist();return;}
+ if(!window.vexoraAccount.user){window.openAuth();return;}
  const display_name=document.getElementById("displayName").value.trim();
  const username=document.getElementById("username").value.trim().toLowerCase();
  try{const token=await window.vexoraGetToken();const r=await fetch("/api/profile",{method:"PATCH",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({display_name,username})});const d=await r.json();if(!r.ok)throw new Error(d.error||"Could not save profile.");window.vexoraSetProfile(d.profile);}
