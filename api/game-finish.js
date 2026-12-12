@@ -8,14 +8,15 @@ module.exports = async function handler(req,res) {
     const roundId=body.round_id;
     const answers=body.answers;
     if(typeof roundId!=="string"||!Array.isArray(answers)||answers.length!==5||answers.some(x=>!Number.isInteger(x)||x<0||x>3)) return json(res,400,{error:"Invalid round submission."});
-    const rounds=await sql`SELECT id,game_type,questions,expires_at,challenge_id FROM public.game_rounds WHERE id=${roundId}::uuid AND user_id=${user.id} LIMIT 1`;
+    const rounds=await sql`SELECT id,game_type,questions,expires_at,challenge_id,created_at FROM public.game_rounds WHERE id=${roundId}::uuid AND user_id=${user.id} LIMIT 1`;
     if(!rounds.length) return json(res,404,{error:"Round not found or already submitted."});
     const round=rounds[0];
     if(new Date(round.expires_at).getTime()<Date.now()) return json(res,410,{error:"This round expired. Start a new one."});
     const questions=typeof round.questions==="string"?JSON.parse(round.questions):round.questions;
     const correct=questions.reduce((sum,item,index)=>sum+(Number(answers[index])===Number(item[2])?1:0),0);
+    const duration=Math.max(0,Math.min(1200000,Date.now()-new Date(round.created_at).getTime()));
+    if(duration<5000)return json(res,400,{error:"Please complete the full round before submitting your result."});
     const earned=correct*10+(correct===5?25:0);
-    const duration=Math.max(0,Math.min(1200000,Number(body.duration_ms)||0));
     const updated=await sql`WITH inserted AS (
       INSERT INTO public.game_sessions (round_id,user_id,game_type,questions_count,correct_count,xp_earned,duration_ms)
       VALUES (${round.id}::uuid,${user.id},${round.game_type},5,${correct},${earned},${duration})
